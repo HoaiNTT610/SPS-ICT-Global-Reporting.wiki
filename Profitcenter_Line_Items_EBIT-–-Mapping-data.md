@@ -50,7 +50,7 @@ BEGIN
 
     RETURN;
 END
-
+GO
 DECLARE @tblrun000010 TABLE (
     run_order INT IDENTITY(1,1),
     store_name VARCHAR(255), 
@@ -62,7 +62,7 @@ DECLARE @tblrun000010 TABLE (
  
 	
 insert into @tblrun000010 (store_name, store_type, input_param, parent_store_name)
-/*select 'PRO_Update_SPS_TD_Profitcenter_Line_Items_EBIT_KKRS_1000_actMonth_7210230010_PCvon72102nach72109', 'UPDATE', '@Lauf_ID, @DML_Macro', '000014_M_ICT_Costs_Result_Tables_Add_Source_Tables_Aggregated'
+select 'PRO_Update_SPS_TD_Profitcenter_Line_Items_EBIT_KKRS_1000_actMonth_7210230010_PCvon72102nach72109', 'UPDATE', '@Lauf_ID, @DML_Macro', '000014_M_ICT_Costs_Result_Tables_Add_Source_Tables_Aggregated'
 union all
 select 'PRO_Update_SPS_TD_Profitcenter_Line_Items_EBIT_KKRS_1000_actMonth_TD_00_Waehrung_BuKrs_Num', 'UPDATE', '@Lauf_ID, @DML_Macro', '000014_M_ICT_Costs_Result_Tables_Add_Source_Tables_Aggregated'
 union all
