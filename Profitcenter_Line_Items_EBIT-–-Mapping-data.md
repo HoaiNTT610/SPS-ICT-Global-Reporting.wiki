@@ -1,5 +1,6 @@
 <pre>
-
+DROP FUNCTION IF EXISTS [dbo].[SplitString] 
+GO
 CREATE FUNCTION [dbo].[SplitString] (
     @input NVARCHAR(MAX),
     @delimiter CHAR(1)
@@ -292,7 +293,7 @@ END
 
 select * from #tbloutput
 order by run_order
-
+GO
 DROP FUNCTION [dbo].[SplitString]
 </pre>
 
