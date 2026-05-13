@@ -1383,7 +1383,7 @@ where [TD_00_Datenherkunft] in ('[PRO_Add_000560_Source_KKRS_5000_Sum]', '[PRO_A
 	, '[PRO_Add_000260_Source_KKRS_1314_Sum]','[PRO_Add_000160_Source_KKRS_1000_Sum]'
 	,'[PRO_Add_000940_Source_Forecast_premonth_Sum]'
 )
-AND TD_00_Fiscalyear <= 2025
+AND TD_00_Fiscalyear = 2025
 </pre>
 <pre>
 Sau đó chỉnh 5 stored này ra 
