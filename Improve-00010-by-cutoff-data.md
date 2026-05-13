@@ -29,7 +29,7 @@ where [TD_00_Datenherkunft] in ('[PRO_Add_000560_Source_KKRS_5000_Sum]', '[PRO_A
 AND TD_00_Fiscalyear <= 2024
 </pre>
 
-# cutoff data cho một năm
+# cutoff data cho một năm (2025)
 <pre>
 - dựa vào cột TD_00_Planversion để biết data được cutoff tại kỳ nào
 - Ex: TD_00_Planversion = FC2026_05 tức là data được cutoff tại kỳ 2026.05
