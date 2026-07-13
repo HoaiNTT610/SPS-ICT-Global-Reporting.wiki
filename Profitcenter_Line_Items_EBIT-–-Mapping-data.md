@@ -15,8 +15,8 @@ BEGIN
 
     -- 1. Tìm vị trí của SELECT hoặc UPDATE đầu tiên
     DECLARE @pos_start INT;
-    DECLARE @pos_select INT = CHARINDEX('SELECT', @store_content); -- Bỏ dấu cách sau chữ để bắt chính xác hơn
-    DECLARE @pos_update INT = CHARINDEX('UPDATE', @store_content);
+    DECLARE @pos_select INT = CHARINDEX('SELECT ', @store_content); -- Bỏ dấu cách sau chữ để bắt chính xác hơn
+    DECLARE @pos_update INT = CHARINDEX('UPDATE ', @store_content);
 
     SET @pos_start = CASE 
         WHEN @pos_select > 0 AND (@pos_update = 0 OR @pos_select < @pos_update) THEN @pos_select
