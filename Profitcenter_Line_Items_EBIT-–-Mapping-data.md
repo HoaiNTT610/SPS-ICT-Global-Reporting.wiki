@@ -99,7 +99,9 @@ BEGIN
 
     RETURN;
 END
-GO
+</pre>
+
+<pre>
 DECLARE @tblrun000010 TABLE (
     run_order INT IDENTITY(1,1),
     store_name VARCHAR(255), 
@@ -153,9 +155,6 @@ select 'PRO_Add_000970_Source_actMonth_Workforce_ICT', 'INSERT', '@Scenario_1, @
 union all
 select 'PRO_Add_000990_GeT_Dwh_Info', 'INSERT', '', '000014_M_ICT_Costs_Result_Tables_Add_Source_Tables_Aggregated' 
 
-
-
- 
 union all SELECT'PRO_Update_SPS_TD_00_Profitcenter_1000_A_SPS_MD_010_Costcenter', 'UPDATE', '@Lauf_ID, @DML_Macro','000006_M_ICT_Costs_Result_Tables_Update_All'
 
 UNION ALL SELECT'PRO_Update_SPS_TD_00_Profitcenter_1005_A_SPS_MD_05_Orders', 'UPDATE', '@Lauf_ID, @DML_Macro','000006_M_ICT_Costs_Result_Tables_Update_All' 
@@ -242,10 +241,7 @@ while @i <= @total_run BEGIN
 	from @tblrun000010 where run_order = @i
 
 	select @store_content = dbo.fn_RemoveComment(@store_name)
-	SET @store_content = REPLACE(@store_content, CHAR(13), ''); -- Xóa ký tự xuống dòng (Carriage Return - \r)
-	SET @store_content = REPLACE(@store_content, CHAR(10), ''); -- Xóa ký tự xuống hàng (Line Feed - \n)
-	SET @store_content = REPLACE(@store_content, CHAR(9), '');  -- Xóa ký tự Tab
-	SET @store_content = replace(@store_content, substring(@store_content, 0, charindex('BEGIN', @store_content, 0)),'')
+	select @store_content = [dbo].[Get_store_content](@store_content)
 
 	if CHARINDEX('Set @StoredProcedure = ''', @store_content) > 0 begin 
 		SET @store_content = replace(@store_content, 
@@ -288,6 +284,8 @@ while @i <= @total_run BEGIN
 	SET @key_search = 'FROM'
 	select @search_p3 = substring(@store_content, 0, charindex(@key_search, @store_content, 0))
 	set @store_content = replace(@store_content, substring(@store_content, 0, charindex(@key_search, @store_content, 0) + len(@key_search)), '')
+
+
 
 	if CHARINDEX('UPDATE', @search_p1) > 0
 	BEGIN
@@ -341,6 +339,7 @@ END
 
 
 select * from #tbloutput
+where Target_column like '%DWH_Upload_07_ICP%'
 order by run_order
 GO
 DROP FUNCTION [dbo].[SplitString]
