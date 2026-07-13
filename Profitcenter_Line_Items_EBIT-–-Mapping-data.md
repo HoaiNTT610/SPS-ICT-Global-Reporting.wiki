@@ -1,4 +1,53 @@
 <pre>
+-- 1. Xóa hàm cũ nếu đã tồn tại (Lưu ý sửa đúng tên hàm của bạn)
+DROP FUNCTION IF EXISTS [dbo].[Get_store_content];
+GO
+
+-- 2. Tạo hàm mới với cú pháp chuẩn
+CREATE FUNCTION [dbo].[Get_store_content] (
+    @store_content NVARCHAR(MAX)
+)
+RETURNS NVARCHAR(MAX) -- Sửa: Bỏ tên biến ở đây, chỉ giữ lại kiểu dữ liệu
+AS
+BEGIN
+    -- Khai báo biến phụ để lưu chuỗi kết quả trả về
+    DECLARE @Result NVARCHAR(MAX) = N'';
+
+    -- 1. Tìm vị trí của SELECT hoặc UPDATE đầu tiên
+    DECLARE @pos_start INT;
+    DECLARE @pos_select INT = CHARINDEX('SELECT', @store_content); -- Bỏ dấu cách sau chữ để bắt chính xác hơn
+    DECLARE @pos_update INT = CHARINDEX('UPDATE', @store_content);
+
+    SET @pos_start = CASE 
+        WHEN @pos_select > 0 AND (@pos_update = 0 OR @pos_select < @pos_update) THEN @pos_select
+        WHEN @pos_update > 0 AND (@pos_select = 0 OR @pos_update < @pos_select) THEN @pos_update
+        ELSE 0
+    END;
+
+    -- 2. Tìm chính xác cụm 'END' cuối cùng (bằng cách tìm 'DNE' trong chuỗi đảo ngược)
+    DECLARE @pos_dne_in_reverse INT = CHARINDEX('DNE', REVERSE(@store_content));
+    DECLARE @pos_end_last INT;
+
+    -- Công thức chuẩn để tính vị trí ngay TRƯỚC chữ E của chữ END cuối cùng
+    SET @pos_end_last = LEN(@store_content) - @pos_dne_in_reverse - 1;
+
+    -- 3. Cắt chuỗi và gán vào biến thay vì SELECT trực tiếp
+    IF @pos_start > 0 AND @pos_dne_in_reverse > 0 AND @pos_start < @pos_end_last
+    BEGIN
+        SET @Result = SUBSTRING(@store_content, @pos_start, @pos_end_last - @pos_start + 1);
+    END
+    ELSE
+    BEGIN
+        SET @Result = N'Không tìm thấy cấu trúc SELECT/UPDATE hoặc END hợp lệ';
+    END
+
+    -- Bắt buộc phải có lệnh RETURN giá trị ở cuối hàm Scalar
+    RETURN @Result;
+END;
+GO
+</pre>
+
+<pre>
 DROP FUNCTION IF EXISTS [dbo].[SplitString] 
 GO
 CREATE FUNCTION [dbo].[SplitString] (
